@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XY Laptop — Performance Laptops &amp; Workstations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class' }
+    </script>
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem("xylaptop_theme");
+            if (savedTheme === "light") {
+                document.documentElement.classList.remove("dark");
+            } else {
+                document.documentElement.classList.add("dark");
+            }
+        })();
+    </script>
+    <style>
+        @media print {
+            body { background: white !important; color: black !important; }
+            .no-print { display: none !important; }
+            .print-card { border: 1px solid #ccc !important; background: white !important; color: black !important; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px) scale(0.985);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); }
+            50% { transform: translateY(-10px) rotateX(2deg) rotateY(-2deg); }
+        }
+        .animate-float-3d {
+            transform-style: preserve-3d;
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.35; transform: scale(1); }
+            50% { opacity: 0.75; transform: scale(1.08); }
+        }
+        .glow-orb {
+            animation: pulseGlow 6.5s ease-in-out infinite;
+        }
+
+        .cyber-grid {
+            background-image:
+                radial-gradient(circle at 18% 12%, rgba(16, 185, 129, 0.14), transparent 45%),
+                radial-gradient(circle at 85% 22%, rgba(6, 182, 212, 0.12), transparent 42%),
+                linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+        }
+
+        .glass-card {
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+    </style>
+</head>
+<body class="bg-zinc-100 text-zinc-900 dark:bg-[#04060b] dark:text-zinc-100 min-h-screen flex flex-col justify-between transition-colors duration-300 overflow-x-hidden selection:bg-emerald-400 selection:text-slate-950">
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress-wrap" class="fixed top-0 left-0 right-0 h-1 z-50 bg-transparent pointer-events-none no-print">
+        <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-emerald-400 via-cyan-400 to-sky-400 transition-[width] duration-75 shadow-[0_0_12px_rgba(16,185,129,0.8)]"></div>
+    </div>
+
+    <!-- Toast Banner -->
+    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] hidden px-4 py-2.5 rounded-2xl text-xs font-extrabold shadow-2xl border max-w-sm w-[90%] text-center"></div>
+
+    <!-- ========================================================= -->
+    <!-- 1. CUSTOMER STOREFRONT (FLAGSHIP SHOWCASE)                -->
+    <!-- ========================================================= -->
+    <div id="customer-view" class="flex-1 flex flex-col">
+        <!-- Sticky Glass Navbar -->
+        <header class="sticky top-0 z-40 glass-card bg-white/80 dark:bg-[#04060b]/80 border-b border-zinc-200/80 dark:border-white/10 no-print">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+                <a href="#top-hero" class="flex items-center gap-3 min-w-0 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 via-teal-400 to-cyan-500 text-slate-950 flex items-center justify-center font-black text-base tracking-tighter shadow-lg shadow-emerald-500/25 shrink-0 group-hover:scale-105 transition-transform">
+                        XY
+                    </div>
+                    <div class="truncate">
+                        <span class="font-black tracking-tight text-base sm:text-lg text-zinc-950 dark:text-white">XY</span>
+                        <span class="font-black tracking-tight text-base sm:text-lg bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent"> LAPTOP</span>
+                    </div>
+                </a>
+
+                <nav class="hidden md:flex items-center gap-7 text-xs font-extrabold tracking-wide text-zinc-600 dark:text-zinc-400">
+                    <a href="#why-us" class="hover:text-emerald-400 transition-colors" data-i18n="navWhy">Why XY Laptop</a>
+                    <a href="#catalog-section" class="hover:text-emerald-400 transition-colors" data-i18n="navCatalog">Live Stock</a>
+                    <a href="#contact-section" class="hover:text-emerald-400 transition-colors" data-i18n="navContact">Contact &amp; Order</a>
+                </nav>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <select id="lang-select" onchange="switchLanguage(this.value)" class="bg-zinc-100 dark:bg-zinc-900/90 border border-zinc-300 dark:border-white/10 rounded-xl px-2.5 py-1.5 text-xs font-extrabold text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-emerald-400">
+                        <option value="en">EN</option>
+                        <option value="am">አማ</option>
+                    </select>
+                    <button type="button" onclick="toggleTheme()" class="bg-zinc-100 dark:bg-zinc-900/90 border border-zinc-300 dark:border-white/10 px-3 py-1.5 rounded-xl text-xs font-extrabold text-zinc-900 dark:text-zinc-100 hover:border-emerald-400 transition-colors">
+                        <span id="theme-icon">☀️</span> <span id="theme-text" class="hidden sm:inline">Light</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- HERO SECTION -->
+        <section id="top-hero" class="relative cyber-grid py-16 sm:py-24 px-4 sm:px-6 overflow-hidden border-b border-zinc-200 dark:border-white/10">
+            <div class="glow-orb pointer-events-none absolute -top-28 -right-24 w-96 h-96 rounded-full bg-emerald-500/20 blur-3xl"></div>
+            <div class="glow-orb pointer-events-none absolute -bottom-28 -left-24 w-96 h-96 rounded-full bg-cyan-500/15 blur-3xl"></div>
+
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+                <div class="lg:col-span-7 space-y-6 reveal is-visible">
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span data-i18n="heroPill">Certified Laptops • Business &amp; Gaming Machines</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-[1.03] text-zinc-950 dark:text-white">
+                        <span data-i18n="heroHeadlineTop">Next-Gen Laptops.</span>
+                        <span class="block bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent mt-1" data-i18n="heroHeadlineAccent">Tested &amp; Ready Today.</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 max-w-2xl leading-relaxed" data-i18n="heroBody">
+                        High-speed ultrabooks, workstations, and accessories inspected for peak battery and thermal performance. Transparent pricing and instant direct ordering.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a href="#catalog-section" class="bg-gradient-to-r from-emerald-400 to-cyan-400 hover:brightness-110 text-slate-950 font-black text-sm px-6 py-3.5 rounded-2xl shadow-lg shadow-emerald-500/25 transition-all" data-i18n="heroCtaCatalog">
+                            Explore Live Inventory ↓
+                        </a>
+                        <a href="tel:09XXXXXXX" class="bg-white/90 dark:bg-white/[0.04] hover:border-emerald-400/60 text-zinc-900 dark:text-white font-extrabold text-sm px-5 py-3.5 rounded-2xl border border-zinc-300 dark:border-white/15 transition-all">
+                            📞 09XXXXXXX
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 3D Floating Storefront Card -->
+                <div class="lg:col-span-5 reveal is-visible" style="perspective: 1100px;">
+                    <div id="hero-3d-card" class="animate-float-3d glass-card bg-zinc-950/95 text-white rounded-[2rem] p-6 sm:p-7 border border-white/15 shadow-[0_25px_70px_-15px_rgba(16,185,129,0.28)] space-y-5 relative overflow-hidden">
+                        <div class="absolute -right-12 -top-12 w-40 h-40 rounded-full bg-emerald-500/20 blur-2xl pointer-events-none"></div>
+
+                        <div class="flex items-center justify-between gap-4 relative z-10">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-cyan-500 text-slate-950 flex items-center justify-center font-black text-xl tracking-tighter shadow-lg">
+                                    XY
+                                </div>
+                                <div>
+                                    <p class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-400" data-i18n="cardBadgeTitle">VERIFIED SHOWROOM</p>
+                                    <p class="text-xl font-black text-white mt-0.5">XY Laptop Hub</p>
+                                    <p class="text-xs text-zinc-400 mt-0.5" data-i18n="cardSub">Addis Ababa • Same-Day Pickup &amp; Delivery</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white/[0.04] rounded-2xl p-4 border border-white/10 space-y-2 relative z-10">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-zinc-400 font-bold" data-i18n="specCheck1">✓ Hardware &amp; Battery Stress-Tested</span>
+                                <span class="text-emerald-400 font-black">100%</span>
+                            </div>
+                            <div class="w-full h-1.5 rounded-full bg-zinc-800 overflow-hidden">
+                                <div class="h-full w-full bg-gradient-to-r from-emerald-400 to-cyan-400 rounded-full"></div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 pt-1 relative z-10">
+                            <div class="bg-white/[0.04] rounded-2xl p-3.5 border border-white/10">
+                                <p class="text-[10px] uppercase font-bold tracking-wider text-zinc-400" data-i18n="liveStockLabel">Units In Stock</p>
+                                <p id="hero-stock-count" class="text-2xl font-black text-emerald-400 mt-1">0</p>
+                            </div>
+                            <div class="bg-white/[0.04] rounded-2xl p-3.5 border border-white/10">
+                                <p class="text-[10px] uppercase font-bold tracking-wider text-zinc-400" data-i18n="hotlineLabel">Order Hotline</p>
+                                <p class="text-sm font-black text-white mt-1.5">09XXXXXXX</p>
+                                <p class="text-[11px] font-bold text-cyan-400">Telegram / Call</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STORE STANDARDS / PILLARS -->
+        <section id="why-us" class="py-16 sm:py-24 px-4 sm:px-6 border-b border-zinc-200 dark:border-white/10 bg-white/70 dark:bg-white/[0.015]">
+            <div class="max-w-6xl mx-auto space-y-10">
+                <div class="max-w-2xl reveal">
+                    <p class="text-xs font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400" data-i18n="pillarsEyebrow">The XY Standard</p>
+                    <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-zinc-950 dark:text-white mt-2" data-i18n="pillarsHeading">Built For Buyers Who Demand Reliability</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="reveal bg-white dark:bg-zinc-900/90 border border-zinc-200 dark:border-white/10 rounded-3xl p-6 shadow-sm hover:-translate-y-1.5 hover:border-emerald-400/40 transition-all">
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-base font-black mb-4">01</div>
+                        <h3 class="text-lg font-black text-zinc-950 dark:text-white" data-i18n="pillar1Title">Real Photos &amp; Verified Specs</h3>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed" data-i18n="pillar1Desc">No stock guesswork. Every listed machine shows actual photos, exact CPU/RAM/SSD specs, and upfront pricing.</p>
+                    </div>
+
+                    <div class="reveal bg-white dark:bg-zinc-900/90 border border-zinc-200 dark:border-white/10 rounded-3xl p-6 shadow-sm hover:-translate-y-1.5 hover:border-cyan-400/40 transition-all" style="transition-delay: 90ms;">
+                        <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center text-base font-black mb-4">02</div>
+                        <h3 class="text-lg font-black text-zinc-950 dark:text-white" data-i18n="pillar2Title">Full Diagnostic Check</h3>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed" data-i18n="pillar2Desc">Battery health, display, keyboard, ports, and SSD speed are verified before any laptop hits our floor.</p>
+                    </div>
+
+                    <div class="reveal bg-white dark:bg-zinc-900/90 border border-zinc-200 dark:border-white/10 rounded-3xl p-6 shadow-sm hover:-translate-y-1.5 hover:border-sky-400/40 transition-all" style="transition-delay: 180ms;">
+                        <div class="w-11 h-11 rounded-2xl bg-sky-500/15 text-sky-500 flex items-center justify-center text-base font-black mb-4">03</div>
+                        <h3 class="text-lg font-black text-zinc-950 dark:text-white" data-i18n="pillar3Title">One-Tap Direct Order</h3>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed" data-i18n="pillar3Desc">Reserve your laptop immediately via Telegram or direct phone call at 09XXXXXXX with zero middlemen.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIVE CATALOG SECTION -->
+        <section id="catalog-section" class="py-16 sm:py-24 px-4 sm:px-6 border-b border-zinc-200 dark:border-white/10">
+            <div class="max-w-6xl mx-auto space-y-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 reveal">
+                    <div>
+                        <p class="text-xs font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400" data-i18n="catalogEyebrow">Available Inventory</p>
+                        <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-zinc-950 dark:text-white mt-1" data-i18n="catalogTitle">XY Laptop Catalog</h2>
+                    </div>
+                    <div class="w-full md:w-80">
+                        <input type="text" id="public-search" oninput="renderPublicCatalog()" class="w-full bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-white/10 rounded-2xl px-4 py-3 text-xs font-semibold text-zinc-900 dark:text-white focus:outline-none focus:border-emerald-400 shadow-sm">
+                    </div>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap gap-2 reveal" id="category-filter-bar">
+                    <button type="button" data-cat="all" onclick="setCatalogCategory('all')" class="cat-pill bg-emerald-400 text-slate-950 font-black text-xs px-4 py-2 rounded-xl transition-all" data-i18n="catAll">All</button>
+                    <button type="button" data-cat="laptops" onclick="setCatalogCategory('laptops')" class="cat-pill bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-white/10 hover:border-emerald-400 font-bold text-xs px-4 py-2 rounded-xl transition-all" data-i18n="catLaptops">Laptops</button>
+                    <button type="button" data-cat="desktops" onclick="setCatalogCategory('desktops')" class="cat-pill bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-white/10 hover:border-emerald-400 font-bold text-xs px-4 py-2 rounded-xl transition-all" data-i18n="catDesktops">Desktops</button>
+                    <button type="button" data-cat="accessories" onclick="setCatalogCategory('accessories')" class="cat-pill bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-white/10 hover:border-emerald-400 font-bold text-xs px-4 py-2 rounded-xl transition-all" data-i18n="catAccessories">Accessories</button>
+                </div>
+
+                <div id="public-catalog-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <p class="col-span-full text-center py-12 text-xs text-zinc-500" data-i18n="loadingStock">Loading available stock...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT & DIRECT ORDER BANNER -->
+        <section id="contact-section" class="py-16 sm:py-20 px-4 sm:px-6 bg-white/70 dark:bg-white/[0.02]">
+            <div class="max-w-6xl mx-auto reveal bg-gradient-to-br from-zinc-950 via-slate-950 to-zinc-900 text-white rounded-[2rem] p-6 sm:p-10 border border-white/15 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative overflow-hidden">
+                <div class="pointer-events-none absolute -right-16 -bottom-16 w-72 h-72 rounded-full bg-emerald-500/15 blur-3xl"></div>
+
+                <div class="lg:col-span-7 space-y-3 relative z-10">
+                    <p class="text-xs font-black uppercase tracking-widest text-emerald-400" data-i18n="contactNowLabel">DIRECT ORDER &amp; INQUIRIES</p>
+                    <h2 class="text-2xl sm:text-4xl font-black tracking-tight" data-i18n="visitTitle">Ready To Upgrade Your Setup?</h2>
+                    <p class="text-sm text-zinc-300 leading-relaxed" data-i18n="contactSubText">
+                        Reach XY Laptop directly to confirm stock, request live video inspection, or schedule same-day pickup.
+                    </p>
+                </div>
+                <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3 relative z-10">
+                    <a href="tel:09XXXXXXX" class="bg-gradient-to-r from-emerald-400 to-cyan-400 hover:brightness-110 text-slate-950 font-black text-sm px-5 py-3.5 rounded-2xl text-center transition-all shadow-lg shadow-emerald-500/20">
+                        📲 Call: 09XXXXXXX
+                    </a>
+                    <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="bg-sky-500 hover:bg-sky-400 text-white font-extrabold text-sm px-5 py-3.5 rounded-2xl text-center transition-all">
+                        📩 Order via Telegram
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER + OWNER PORTAL LAUNCHER -->
+        <footer class="py-10 px-4 sm:px-6 border-t border-zinc-200 dark:border-white/10 bg-zinc-100 dark:bg-[#030509] no-print">
+            <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="text-xs text-zinc-500 text-center sm:text-left">
+                    <span class="font-black text-zinc-800 dark:text-zinc-200">XY LAPTOP</span> • Performance Laptops &amp; Tech • 09XXXXXXX
+                </div>
+
+                <button id="open-owner-portal-btn" type="button" class="bg-zinc-900 hover:bg-emerald-400 hover:text-slate-950 text-zinc-200 border border-zinc-700/80 dark:border-white/15 px-5 py-2.5 rounded-2xl text-xs font-black tracking-wide transition-all shadow-md">
+                    Owner Portal →
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 2. OWNER PORTAL (Web Developer / 12345678 + ADMIN STUDIO) -->
+    <!-- ========================================================= -->
+    <div id="owner-view" class="hidden flex-1 cyber-grid bg-[#04060b] text-slate-100">
+        <div class="max-w-md mx-auto w-full p-4 pb-14 space-y-4">
+            <!-- Admin Top Bar -->
+            <div class="flex items-center justify-between glass-card bg-slate-900/90 border border-white/10 rounded-2xl px-3.5 py-2.5 no-print">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="text-xs font-black uppercase tracking-wider text-emerald-400" data-i18n="ownerConsoleBadge">XY Owner Studio</span>
+                </div>
+                <button type="button" onclick="exitOwnerPortal()" class="text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-xl transition-colors" data-i18n="backToStoreBtn">← Customer Page</button>
+            </div>
+
+            <!-- LOCK SCREEN (NO PUBLIC SIGN-UP) -->
+            <div id="auth-container" class="glass-card bg-slate-900/90 p-6 rounded-3xl border border-white/10 shadow-2xl no-print space-y-4">
+                <div class="text-center space-y-1">
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-emerald-400 to-cyan-500 text-slate-950 font-black text-lg flex items-center justify-center shadow-lg mb-2">
+                        XY
+                    </div>
+                    <h2 class="text-xl font-black text-white" data-i18n="ownerLockTitle">Owner Portal Login</h2>
+                    <p class="text-xs text-slate-400" data-i18n="ownerLockSubtitle">Sign in with your owner username and password.</p>
+                </div>
+
+                <div id="auth-feedback" class="hidden text-xs p-3 rounded-xl"></div>
+
+                <form id="auth-form" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 mb-1" data-i18n="usernameLabel">Username</label>
+                        <input type="text" id="owner-username-input" autocomplete="username" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-400 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 mb-1" data-i18n="passLabel">Password</label>
+                        <input type="password" id="owner-password-input" autocomplete="current-password" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-400 text-white">
+                    </div>
+                    <button type="submit" class="w-full bg-gradient-to-r from-emerald-400 to-cyan-400 hover:brightness-110 text-slate-950 font-black py-3.5 rounded-xl text-sm transition-all shadow-lg" data-i18n="signInBtn">Unlock Owner Portal</button>
+                </form>
+            </div>
+
+            <!-- OWNER DASHBOARD -->
+            <div id="dashboard-container" class="hidden space-y-4">
+                <div class="glass-card bg-slate-900/90 p-3 rounded-2xl border border-white/10 flex justify-between items-center text-xs no-print gap-2">
+                    <span id="owner-badge-display" class="text-emerald-400 font-extrabold truncate max-w-[130px]"></span>
+                    <div class="flex gap-1.5 shrink-0">
+                        <button type="button" onclick="openModal('credentials-modal')" class="bg-amber-500/15 text-amber-300 hover:bg-amber-400 hover:text-slate-950 px-2.5 py-1.5 rounded-xl font-bold transition-all" data-i18n="changeCredsBtn">🔑 Auth</button>
+                        <button type="button" onclick="exportToCSV()" class="bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white px-2.5 py-1.5 rounded-xl font-bold transition-all">📊 CSV</button>
+                        <button type="button" onclick="window.print()" class="bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600 hover:text-white px-2.5 py-1.5 rounded-xl font-bold transition-all">📄 PDF</button>
+                        <button type="button" onclick="lockOwnerSession()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1.5 rounded-xl font-bold transition-all" data-i18n="signOutBtn">Lock</button>
+                    </div>
+                </div>
+
+                <!-- Ledger Cards -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-slate-900/95 print-card p-4 rounded-2xl border border-white/10 text-center">
+                        <p class="text-[10px] text-cyan-400 uppercase tracking-wider font-extrabold" data-i18n="cashBoxLabel">Cash on Hand</p>
+                        <h2 class="text-lg font-extrabold text-cyan-400 mt-1" id="cash-balance">ETB 0.00</h2>
+                    </div>
+                    <div class="bg-slate-900/95 print-card p-4 rounded-2xl border border-white/10 text-center">
+                        <p class="text-[10px] text-indigo-400 uppercase tracking-wider font-extrabold" data-i18n="storeBoxLabel">Money in Store</p>
+                        <h2 class="text-lg font-extrabold text-indigo-400 mt-1" id="money-in-store">ETB 0.00</h2>
+                    </div>
+                    <div class="bg-slate-900/95 print-card p-4 rounded-2xl border border-white/10 text-center">
+                        <p class="text-[10px] text-emerald-400 uppercase tracking-wider font-extrabold" data-i18n="profitBoxLabel">Net Profit</p>
+                        <h2 class="text-lg font-extrabold text-emerald-400 mt-1" id="net-profit">ETB 0.00</h2>
+                    </div>
+                    <div class="bg-slate-900/95 print-card p-4 rounded-2xl border border-white/10 text-center">
+                        <p class="text-[10px] text-red-400 uppercase tracking-wider font-extrabold" data-i18n="expenseBoxLabel">Daily Expenses</p>
+                        <h2 class="text-lg font-extrabold text-red-400 mt-1" id="total-expenses">ETB 0.00</h2>
+                    </div>
+                </div>
+
+                <!-- Insights Strip -->
+                <div class="bg-slate-900/90 print-card px-4 py-2.5 rounded-2xl border border-white/10 flex justify-between items-center text-[11px]">
+                    <div>
+                        <span class="text-slate-400" data-i18n="inStockLabel">Items in Stock:</span>
+                        <span id="stock-count" class="font-extrabold text-emerald-400 ml-1">0</span>
+                    </div>
+                    <div class="truncate max-w-[180px]">
+                        <span class="text-slate-400" data-i18n="topItemLabel">Top Seller:</span>
+                        <span id="top-seller" class="font-extrabold text-amber-400 ml-1">-</span>
+                    </div>
+                </div>
+
+                <!-- Catalog & Quick Sell Actions -->
+                <div class="space-y-3 no-print pt-1">
+                    <button type="button" onclick="openModal('store-modal')" class="w-full bg-gradient-to-r from-emerald-500 to-teal-700 hover:brightness-110 p-4 rounded-2xl border border-emerald-400/40 shadow-xl flex items-center justify-between px-5 transition-all">
+                        <span class="text-2xl">🖼️</span>
+                        <span class="font-extrabold text-sm sm:text-base text-white tracking-wide" data-i18n="myStoreBtn">POST PHOTO, DESC &amp; STOCK</span>
+                        <span class="text-lg text-emerald-200">➔</span>
+                    </button>
+                    <button type="button" onclick="openModal('sell-modal')" class="w-full bg-gradient-to-r from-blue-600 to-cyan-700 hover:brightness-110 p-4 rounded-2xl border border-cyan-400/40 shadow-xl flex items-center justify-between px-5 transition-all">
+                        <span class="text-2xl">⚡</span>
+                        <span class="font-extrabold text-sm sm:text-base text-white tracking-wide" data-i18n="sellItemBtn">QUICK SELL ITEM</span>
+                        <span class="text-lg text-cyan-200">➔</span>
+                    </button>
+                </div>
+
+                <!-- Expense Form -->
+                <div class="bg-slate-900/95 print-card p-4 rounded-2xl border border-white/10 no-print">
+                    <h3 class="text-xs font-bold mb-2.5 text-slate-300" data-i18n="expenseTitle">Record Daily Expense</h3>
+                    <form id="expense-form" class="space-y-2.5">
+                        <div class="flex gap-2">
+                            <input type="text" id="exp-desc" required class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs focus:outline-none focus:border-emerald-400 text-white">
+                            <input type="number" id="exp-amount" step="any" required class="w-28 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs focus:outline-none focus:border-emerald-400 text-white">
+                        </div>
+                        <button type="submit" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-2.5 rounded-xl text-xs transition-all" data-i18n="recordExpenseBtn">Record Expense</button>
+                    </form>
+                </div>
+
+                <!-- Activity History -->
+                <div class="bg-slate-900/95 print-card p-4 rounded-2xl border border-white/10">
+                    <h3 class="text-xs font-bold mb-3 text-slate-300" data-i18n="historyTitle">Activity History</h3>
+                    <div id="activity-list" class="space-y-2 max-h-56 overflow-y-auto text-xs text-slate-400">
+                        <p class="text-center py-4 text-slate-500" data-i18n="noRecords">No records yet.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODALS                                                    -->
+    <!-- ========================================================= -->
+
+    <!-- Change Username & Password Modal -->
+    <div id="credentials-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-slate-900 w-full max-w-sm rounded-3xl border border-white/10 p-5 shadow-2xl">
+            <h3 class="text-sm font-extrabold text-amber-400 mb-1" data-i18n="changeCredsModalTitle">Change Username &amp; Password</h3>
+            <p class="text-[11px] text-slate-400 mb-3" data-i18n="changeCredsHint">Confirm your current password to set a new username and password.</p>
+            <div id="creds-feedback" class="hidden text-xs p-2.5 rounded-xl mb-3"></div>
+            <form id="change-credentials-form" class="space-y-3">
+                <div>
+                    <label class="block text-[10px] text-slate-400 mb-1" data-i18n="currentPassLabel">Current Password</label>
+                    <input type="password" id="verify-current-pass" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs focus:outline-none focus:border-amber-400 text-white">
+                </div>
+                <div>
+                    <label class="block text-[10px] text-slate-400 mb-1" data-i18n="newUsernameLabel">New Username</label>
+                    <input type="text" id="new-username-input" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs focus:outline-none focus:border-amber-400 text-white">
+                </div>
+                <div>
+                    <label class="block text-[10px] text-slate-400 mb-1" data-i18n="newPassLabel">New Password (6+ chars)</label>
+                    <input type="password" id="new-pass-input" minlength="6" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs focus:outline-none focus:border-amber-400 text-white">
+                </div>
+                <div class="flex gap-2 pt-1">
+                    <button type="button" onclick="closeModal('credentials-modal')" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-300 py-2.5 rounded-xl text-xs font-bold" data-i18n="cancelBtn">Cancel</button>
+                    <button type="submit" class="flex-1 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold py-2.5 rounded-xl text-xs shadow" data-i18n="updateBtn">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Store Catalog & Stock Modal -->
+    <div id="store-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm hidden z-50 flex flex-col justify-end sm:justify-center p-0 sm:p-4">
+        <div class="bg-slate-900 w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl border border-white/10 p-5 max-h-[92vh] flex flex-col shadow-2xl">
+            <div class="flex justify-between items-center mb-3 border-b border-slate-800 pb-3">
+                <h2 class="text-base font-extrabold text-emerald-400" data-i18n="storeModalTitle">Store Catalog &amp; Stock</h2>
+                <button type="button" onclick="closeModal('store-modal')" class="text-slate-400 hover:text-white text-xs bg-slate-800 px-3 py-1.5 rounded-xl font-bold" data-i18n="closeBtn">Close</button>
+            </div>
+
+            <div class="bg-slate-950 p-3.5 rounded-2xl border border-slate-800 mb-3 overflow-y-auto max-h-[54vh]">
+                <form id="add-item-form" class="space-y-2">
+                    <input type="text" id="item-name" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-400 text-white">
+                    <div class="flex gap-2">
+                        <input type="number" id="item-cost" step="any" required class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-400 text-white">
+                        <input type="number" id="item-list-price" step="any" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-400 text-white">
+                    </div>
+                    <select id="item-category" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-400 text-white font-bold">
+                        <option value="laptops">Laptops</option>
+                        <option value="desktops">Desktops</option>
+                        <option value="accessories">Accessories</option>
+                    </select>
+                    <input type="text" id="item-photo-url" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-400 text-white">
+                    <div class="flex items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-xl px-3 py-1.5">
+                        <span class="text-[10px] text-slate-400 font-bold" data-i18n="pickPhotoLabel">Or pick photo:</span>
+                        <input type="file" id="item-photo-file" accept="image/*" onchange="handlePhotoFileSelect(event)" class="text-[10px] text-slate-300 max-w-[180px]">
+                    </div>
+                    <textarea id="item-description" rows="2" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-400 text-white resize-none"></textarea>
+                    <input type="text" id="item-specs" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-400 text-white">
+                    <button type="submit" class="w-full bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold py-2.5 rounded-xl text-xs shadow" data-i18n="addItemBtn">Post to Catalog</button>
+                </form>
+            </div>
+
+            <div class="mb-2.5">
+                <input type="text" id="store-search" oninput="filterStoreList()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-400 text-white">
+            </div>
+
+            <div class="flex-1 overflow-y-auto space-y-2 pr-1" id="inventory-list">
+                <p class="text-center py-6 text-xs text-slate-500" data-i18n="emptyStore">Your store is empty.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Sell Modal -->
+    <div id="sell-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm hidden z-50 flex flex-col justify-end sm:justify-center p-0 sm:p-4">
+        <div class="bg-slate-900 w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl border border-white/10 p-5 max-h-[90vh] flex flex-col shadow-2xl">
+            <div class="flex justify-between items-center mb-4 border-b border-slate-800 pb-3">
+                <h2 class="text-base font-extrabold text-cyan-400" data-i18n="sellModalTitle">Quick Sell</h2>
+                <button type="button" onclick="closeModal('sell-modal')" class="text-slate-400 hover:text-white text-xs bg-slate-800 px-3 py-1.5 rounded-xl font-bold" data-i18n="closeBtn">Close</button>
+            </div>
+
+            <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 mb-4">
+                <h4 class="text-xs font-bold mb-2 text-cyan-400" data-i18n="sellUnregisteredTitle">Direct / Unregistered Sale</h4>
+                <form id="sell-unregistered-form" class="space-y-2.5">
+                    <input type="text" id="unreg-name" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-cyan-400 text-white">
+                    <div class="flex gap-2">
+                        <input type="number" id="unreg-buy" step="any" required class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-cyan-400 text-white">
+                        <input type="number" id="unreg-sell" step="any" required class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-cyan-400 text-white">
+                    </div>
+                    <button type="submit" class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold py-2.5 rounded-xl text-xs shadow" data-i18n="sellDirectBtn">Complete Sale</button>
+                </form>
+            </div>
+
+            <div class="mb-3">
+                <input type="text" id="sell-search" oninput="filterSellList()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs focus:outline-none focus:border-cyan-400 text-white">
+            </div>
+
+            <div class="flex-1 overflow-y-auto space-y-2.5 pr-1" id="sell-inventory-list">
+                <p class="text-center py-6 text-xs text-slate-500" data-i18n="noStock">No stock items available.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Item Modal -->
+    <div id="edit-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-slate-900 w-full max-w-sm rounded-3xl border border-white/10 p-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <h3 class="text-sm font-extrabold text-emerald-400 mb-3" data-i18n="editModalTitle">Edit Item</h3>
+            <form id="edit-item-form" class="space-y-2.5">
+                <input type="hidden" id="edit-item-id">
+                <div>
+                    <label class="block text-[10px] text-slate-400 mb-1" data-i18n="itemNameLabel">Item Name</label>
+                    <input type="text" id="edit-item-name" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-400 text-white">
+                </div>
+                <div>
+                    <label class="block text-[10px] text-slate-400 mb-1" data-i18n="itemCostLabel">Buy Cost (ETB)</label>
+                    <input type="number" id="edit-item-cost" step="any" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-400 text-white">
+                </div>
+                <div>
+                    <label class="block text-[10px] text-slate-400 mb-1" data-i18n="storePriceLabel">Customer Price (ETB)</label>
+                    <input type="number" id="edit-item-list-price" step="any" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-400 text-white">
+                </div>
+                <div>
+                    <label class="block text-[10px] text-slate-400 mb-1" data-i18n="categoryLabel">Category</label>
+                    <select id="edit-item-category" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-400 text-white font-bold">
+                        <option value="laptops">Laptops</option>
+                        <option value="desktops">Desktops</option>
+                        <option value="accessories">Accessories</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[10px] text-slate-400 mb-1" data-i18n="photoUrlLabel">Photo URL</label>
+                    <input type="text" id="edit-item-photo" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-400 text-white">
+                </div>
+                <div>
+                    <label class="block text-[10px] text-slate-400 mb-1" data-i18n="descLabel">Description</label>
+                    <textarea id="edit-item-description" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-400 text-white resize-none"></textarea>
+                </div>
+                <div>
+                    <label class="block text-[10px] text-slate-400 mb-1" data-i18n="specsLabel">Specs / Notes</label>
+                    <input type="text" id="edit-item-specs" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-400 text-white">
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="closeModal('edit-modal')" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-300 py-2.5 rounded-xl text-xs font-bold" data-i18n="cancelBtn">Cancel</button>
+                    <button type="submit" class="flex-1 bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold py-2.5 rounded-xl text-xs shadow" data-i18n="saveBtn">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sale Price Modal -->
+    <div id="price-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-slate-900 w-full max-w-sm rounded-3xl border border-white/10 p-5 shadow-2xl">
+            <h3 class="text-sm font-extrabold text-emerald-400 mb-1" data-i18n="completeSaleTitle">Complete Sale</h3>
+            <p id="prompt-item-name" class="text-xs text-slate-300 mb-3 font-semibold"></p>
+            <form id="confirm-sale-form" class="space-y-3">
+                <input type="hidden" id="sale-item-id">
+                <div>
+                    <label class="block text-[10px] text-slate-400 mb-1" data-i18n="sellingPriceLabel">Selling Price (ETB)</label>
+                    <input type="number" id="sale-price" step="any" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs focus:outline-none focus:border-emerald-400 text-white">
+                </div>
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeModal('price-modal')" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-300 py-2.5 rounded-xl text-xs font-bold" data-i18n="cancelBtn">Cancel</button>
+                    <button type="submit" class="flex-1 bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold py-2.5 rounded-xl text-xs shadow" data-i18n="confirmSaleBtn">Confirm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import {
+            getFirestore,
+            collection,
+            addDoc,
+            deleteDoc,
+            doc,
+            updateDoc,
+            setDoc,
+            getDoc,
+            query,
+            where,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const STORE_ID = "xy-laptop-demo";
+        const OWNER_DOC_REF_PATH = ["ownerConfig", STORE_ID];
+        const DEFAULT_OWNER_USER = "Web Developer";
+        const DEFAULT_OWNER_PASS = "12345678";
+
+        const firebaseConfig = {
+          apiKey: "AIzaSyDh-ScX81G_5Joo8Qii_KMR0xnBY9R_DY8",
+          authDomain: "laptop-e-commerce.firebaseapp.com",
+          projectId: "laptop-e-commerce",
+          storageBucket: "laptop-e-commerce.firebasestorage.app",
+          messagingSenderId: "300033065554",
+          appId: "1:300033065554:web:9e62354fe654781334d58b",
+          measurementId: "G-JREK43L8EK"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        let ownerModeActive = false;
+        let isAuthenticatedOwner = false;
+        let activeOwnerUsername = "";
+        let ownerCredentials = null;
+        let activeCategory = "all";
+        let cachedInventory = [];
+        let cachedSales = [];
+        let cachedExpenses = [];
+        let unsubListeners = [];
+
+        const DEFAULT_LAPTOP_ART = "data:image/svg+xml;utf8," + encodeURIComponent(
+            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+                <defs>
+                    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#050811"/>
+                        <stop offset="100%" stop-color="#0f172a"/>
+                    </linearGradient>
+                    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#34d399"/>
+                        <stop offset="100%" stop-color="#22d3ee"/>
+                    </linearGradient>
+                </defs>
+                <rect width="800" height="500" fill="url(#bg)"/>
+                <circle cx="640" cy="110" r="160" fill="#10b981" opacity="0.14"/>
+                <circle cx="170" cy="390" r="150" fill="#06b6d4" opacity="0.12"/>
+                <rect x="210" y="110" width="380" height="230" rx="18" fill="#090d16" stroke="url(#accent)" stroke-width="3"/>
+                <rect x="230" y="130" width="340" height="190" rx="10" fill="#0d1526"/>
+                <text x="400" y="220" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="900" font-size="36" letter-spacing="2">XY LAPTOP</text>
+                <text x="400" y="252" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-weight="700" font-size="14" letter-spacing="4">CERTIFIED HARDWARE</text>
+                <path d="M160 345 H640 L615 372 H185 Z" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+            </svg>`
+        );
+
+        async function sha256Hex(text) {
+            if (window.crypto && window.crypto.subtle) {
+                const data = new TextEncoder().encode(text);
+                const hashBuffer = await window.crypto.subtle.digest("SHA-256", data);
+                return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
+            }
+            let h = 2166136261;
+            for (let i = 0; i < text.length; i++) {
+                h ^= text.charCodeAt(i);
+                h = Math.imul(h, 16777619);
+            }
+            return `fnv1a:${(h >>> 0).toString(16)}`;
+        }
+
+        function withTimeout(promise, ms = 3500) {
+            return Promise.race([
+                promise,
+                new Promise((_, reject) => setTimeout(() => reject(new Error("Firestore timeout")), ms))
+            ]);
+        }
+
+        async function ensureOwnerCredentials() {
+            const fallbackHash = await sha256Hex(DEFAULT_OWNER_PASS);
+            const localSaved = localStorage.getItem("xylaptop_owner_creds");
+            let baseCreds = { username: DEFAULT_OWNER_USER, passwordHash: fallbackHash };
+            if (localSaved) {
+                try {
+                    const parsed = JSON.parse(localSaved);
+                    if (parsed && parsed.username && parsed.passwordHash) baseCreds = parsed;
+                } catch (_) {}
+            }
+
+            try {
+                const ref = doc(db, OWNER_DOC_REF_PATH[0], OWNER_DOC_REF_PATH[1]);
+                const snap = await withTimeout(getDoc(ref));
+                if (snap.exists() && snap.data().username && snap.data().passwordHash) {
+                    ownerCredentials = snap.data();
+                    localStorage.setItem("xylaptop_owner_creds", JSON.stringify({
+                        username: ownerCredentials.username,
+                        passwordHash: ownerCredentials.passwordHash
+                    }));
+                    return ownerCredentials;
+                }
+                const payload = {
+                    username: baseCreds.username,
+                    passwordHash: baseCreds.passwordHash,
+                    updatedAt: new Date()
+                };
+                await withTimeout(setDoc(ref, payload));
+                ownerCredentials = payload;
+                return payload;
+            } catch (_) {
+                ownerCredentials = baseCreds;
+                return ownerCredentials;
+            }
+        }
+
+        function toMillis(ts) {
+            if (!ts) return 0;
+            if (typeof ts.toMillis === "function") return ts.toMillis();
+            if (ts instanceof Date) return ts.getTime();
+            const parsed = Date.parse(ts);
+            return Number.isNaN(parsed) ? 0 : parsed;
+        }
+
+        function updateScrollProgress() {
+            const bar = document.getElementById("scroll-progress-bar");
+            if (!bar) return;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+            bar.style.width = `${pct}%`;
+        }
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                }
+            });
+        }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
+
+        function observeReveals() {
+            document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+        }
+
+        window.addEventListener("scroll", updateScrollProgress, { passive: true });
+        observeReveals();
+
+        function showToast(msg, type = "info") {
+            const toast = document.getElementById("toast");
+            toast.textContent = msg;
+            toast.className = "fixed top-4 left-1/2 -translate-x-1/2 z-[100] px-4 py-2.5 rounded-2xl text-xs font-extrabold shadow-2xl border max-w-sm w-[90%] text-center " + (
+                type === "error"
+                    ? "bg-red-950/95 border-red-700 text-red-200"
+                    : type === "success"
+                    ? "bg-emerald-950/95 border-emerald-700 text-emerald-200"
+                    : "bg-slate-900/95 border-slate-700 text-slate-100"
+            );
+            toast.classList.remove("hidden");
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => toast.classList.add("hidden"), 3000);
+        }
+
+        function escapeAttr(str) {
+            return String(str ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+        }
+
+        function isSafeImageSrc(url) {
+            if (!url) return false;
+            const trimmed = String(url).trim();
+            return /^https?:\/\//i.test(trimmed) || /^data:image\/(png|jpeg|jpg|webp|gif|svg\+xml);/i.test(trimmed);
+        }
+
+        window.handlePhotoFileSelect = function(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement("canvas");
+                    const maxDim = 640;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > h && w > maxDim) {
+                        h = Math.round((h * maxDim) / w);
+                        w = maxDim;
+                    } else if (h >= w && h > maxDim) {
+                        w = Math.round((w * maxDim) / h);
+                        h = maxDim;
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, w, h);
+                    const compressed = canvas.toDataURL("image/jpeg", 0.72);
+                    document.getElementById("item-photo-url").value = compressed;
+                    showToast(currentLang === "am" ? "ፎቶ ተዘጋጅቷል" : "Photo ready", "success");
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        const translations = {
+            en: {
+                navWhy: "Why XY Laptop",
+                navCatalog: "Live Stock",
+                navContact: "Contact & Order",
+                heroPill: "Certified Laptops • Business & Gaming Machines",
+                heroHeadlineTop: "Next-Gen Laptops.",
+                heroHeadlineAccent: "Tested & Ready Today.",
+                heroBody: "High-speed ultrabooks, workstations, and accessories inspected for peak battery and thermal performance. Transparent pricing and instant direct ordering.",
+                heroCtaCatalog: "Explore Live Inventory ↓",
+                cardBadgeTitle: "VERIFIED SHOWROOM",
+                cardSub: "Addis Ababa • Same-Day Pickup & Delivery",
+                specCheck1: "✓ Hardware & Battery Stress-Tested",
+                liveStockLabel: "Units In Stock",
+                hotlineLabel: "Order Hotline",
+                pillarsEyebrow: "The XY Standard",
+                pillarsHeading: "Built For Buyers Who Demand Reliability",
+                pillar1Title: "Real Photos & Verified Specs",
+                pillar1Desc: "No stock guesswork. Every listed machine shows actual photos, exact CPU/RAM/SSD specs, and upfront pricing.",
+                pillar2Title: "Full Diagnostic Check",
+                pillar2Desc: "Battery health, display, keyboard, ports, and SSD speed are verified before any laptop hits our floor.",
+                pillar3Title: "One-Tap Direct Order",
+                pillar3Desc: "Reserve your laptop immediately via Telegram or direct phone call at 09XXXXXXX with zero middlemen.",
+                catalogEyebrow: "Available Inventory",
+                catalogTitle: "XY Laptop Catalog",
+                catAll: "All",
+                catLaptops: "Laptops",
+                catDesktops: "Desktops",
+                catAccessories: "Accessories",
+                searchPublicPlaceholder: "Search model, specs, or description...",
+                loadingStock: "Loading available stock...",
+                noPublicStock: "No items currently match this filter.",
+                callForPrice: "Call for Price",
+                inStockBadge: "IN STOCK",
+                orderTelegramBtn: "Telegram",
+                orderCallBtn: "Call",
+                contactNowLabel: "DIRECT ORDER & INQUIRIES",
+                visitTitle: "Ready To Upgrade Your Setup?",
+                contactSubText: "Reach XY Laptop directly to confirm stock, request live video inspection, or schedule same-day pickup.",
+                ownerConsoleBadge: "XY Owner Studio",
+                backToStoreBtn: "← Customer Page",
+                ownerLockTitle: "Owner Portal Login",
+                ownerLockSubtitle: "Sign in with your owner username and password.",
+                usernameLabel: "Username",
+                passLabel: "Password",
+                signInBtn: "Unlock Owner Portal",
+                invalidCredsMsg: "Invalid username or password.",
+                changeCredsBtn: "🔑 Auth",
+                signOutBtn: "Lock",
+                cashBoxLabel: "Cash on Hand",
+                storeBoxLabel: "Money in Store",
+                profitBoxLabel: "Net Profit",
+                expenseBoxLabel: "Daily Expenses",
+                inStockLabel: "Items in Stock:",
+                topItemLabel: "Top Seller:",
+                myStoreBtn: "POST PHOTO, DESC & STOCK",
+                sellItemBtn: "QUICK SELL ITEM",
+                expenseTitle: "Record Daily Expense",
+                expDescPlaceholder: "Description (e.g. Transport)",
+                expAmountPlaceholder: "ETB",
+                recordExpenseBtn: "Record Expense",
+                historyTitle: "Activity History",
+                noRecords: "No records yet.",
+                changeCredsModalTitle: "Change Username & Password",
+                changeCredsHint: "Confirm your current password to set a new username and password.",
+                currentPassLabel: "Current Password",
+                newUsernameLabel: "New Username",
+                newPassLabel: "New Password (6+ chars)",
+                updateBtn: "Save",
+                wrongCurrentPassMsg: "Current password is incorrect.",
+                credsUpdatedMsg: "Username and password updated.",
+                storeModalTitle: "Store Catalog & Stock",
+                closeBtn: "Close",
+                itemNamePlaceholder: "Item Name (e.g. ThinkPad T480)",
+                buyCostPlaceholder: "Buy Cost (ETB)",
+                storePricePlaceholder: "Customer Price (ETB)",
+                photoUrlPlaceholder: "Photo URL (https://...)",
+                pickPhotoLabel: "Or pick photo:",
+                descPlaceholder: "Description (condition, battery, use case...)",
+                specsPlaceholder: "Specs (e.g. Core i5, 16GB RAM, 512GB SSD)",
+                storeSearchPlaceholder: "Search catalog...",
+                addItemBtn: "Post to Catalog",
+                emptyStore: "Your store is empty.",
+                sellModalTitle: "Quick Sell",
+                sellUnregisteredTitle: "Direct / Unregistered Sale",
+                unregNamePlaceholder: "Item Name",
+                unregBuyPlaceholder: "Buy Cost",
+                unregSellPlaceholder: "Sell Price",
+                sellSearchPlaceholder: "Search stock to sell...",
+                sellDirectBtn: "Complete Sale",
+                noStock: "No stock items available.",
+                editModalTitle: "Edit Item",
+                itemNameLabel: "Item Name",
+                itemCostLabel: "Buy Cost (ETB)",
+                storePriceLabel: "Customer Price (ETB)",
+                categoryLabel: "Category",
+                photoUrlLabel: "Photo URL",
+                descLabel: "Description",
+                specsLabel: "Specs / Notes",
+                cancelBtn: "Cancel",
+                saveBtn: "Save",
+                completeSaleTitle: "Complete Sale",
+                sellingPriceLabel: "Selling Price (ETB)",
+                confirmSaleBtn: "Confirm"
+            },
+            am: {
+                navWhy: "ለምን XY ላፕቶፕ",
+                navCatalog: "ካታሎግ",
+                navContact: "አድራሻ እና ትዕዛዝ",
+                heroPill: "የተረጋገጡ ላፕቶፖች • ለስራ እና ለጌሚንግ",
+                heroHeadlineTop: "ዘመናዊ ላፕቶፖች።",
+                heroHeadlineAccent: "የተፈተሹ እና ዝግጁ።",
+                heroBody: "ለከፍተኛ ፍጥነት እና የባትሪ ቆይታ የተፈተሹ ላፕቶፖች፣ ወርክስቴሽኖች እና ተጓዳኝ ዕቃዎች። ግልጽ ዋጋ እና ቀጥታ ትዕዛዝ።",
+                heroCtaCatalog: "ክምችት ይመልከቱ ↓",
+                cardBadgeTitle: "የተረጋገጠ መደብር",
+                cardSub: "አዲስ አበባ • ፈጣን አገልግሎት",
+                specCheck1: "✓ ሙሉ የሃርድዌር እና የባትሪ ፍተሻ",
+                liveStockLabel: "ክምችት ያሉት",
+                hotlineLabel: "የትዕዛዝ ስልክ",
+                pillarsEyebrow: "የXY ጥራት",
+                pillarsHeading: "ጥራትን ለሚመርጡ ገዢዎች የተዘጋጀ",
+                pillar1Title: "እውነተኛ ፎቶ እና ሙሉ መግለጫ",
+                pillar1Desc: "እያንዳንዱ ዕቃ በእውነተኛ ፎቶ፣ በCPU/RAM/SSD ዝርዝር እና በግልጽ ዋጋ ይቀርባል።",
+                pillar2Title: "ሙሉ የቴክኒክ ፍተሻ",
+                pillar2Desc: "የባትሪ ጤና፣ ስክሪን፣ ኪቦርድ እና ፍጥነት ተፈትሾ ለሽያጭ ይቀርባል።",
+                pillar3Title: "ቀጥታ ትዕዛዝ",
+                pillar3Desc: "በቴሌግራም ወይም በ09XXXXXXX በመደወል ያለምንም ደላላ በቀጥታ ይዘዙ።",
+                catalogEyebrow: "ያሉ ዕቃዎች",
+                catalogTitle: "የXY ላፕቶፕ ካታሎግ",
+                catAll: "ሁሉም",
+                catLaptops: "ላፕቶፖች",
+                catDesktops: "ዴስክቶፖች",
+                catAccessories: "ተጓዳኝ ዕቃዎች",
+                searchPublicPlaceholder: "በሞዴል፣ በዝርዝር ወይም በመግለጫ ይፈልጉ...",
+                loadingStock: "ያሉ ዕቃዎችን በመጫን ላይ...",
+                noPublicStock: "በዚህ ምድብ አሁን ያለ ዕቃ የለም።",
+                callForPrice: "ለዋጋ ይደውሉ",
+                inStockBadge: "በክምችት አለ",
+                orderTelegramBtn: "ቴሌግራም",
+                orderCallBtn: "ይደውሉ",
+                contactNowLabel: "ቀጥታ ትዕዛዝ እና ጥያቄ",
+                visitTitle: "ላፕቶፕዎን ለማሳደግ ዝግጁ ነዎት?",
+                contactSubText: "ክምችት ለማረጋገጥ ወይም ለመረከብ XY ላፕቶፕን በቀጥታ ያግኙ።",
+                ownerConsoleBadge: "የXY ባለቤት ገጽ",
+                backToStoreBtn: "← የደንበኛ ገጽ",
+                ownerLockTitle: "የባለቤት መግቢያ",
+                ownerLockSubtitle: "በባለቤት የተጠቃሚ ስም እና የሚስጥር ቁጥር ይግቡ።",
+                usernameLabel: "የተጠቃሚ ስም (Username)",
+                passLabel: "የሚስጥር ቁጥር (Password)",
+                signInBtn: "የባለቤት ገጽ ክፈት",
+                invalidCredsMsg: "የተጠቃሚ ስም ወይም የሚስጥር ቁጥር የተሳሳተ ነው።",
+                changeCredsBtn: "🔑 መግቢያ",
+                signOutBtn: "ቆልፍ",
+                cashBoxLabel: "እጅ ላይ ያለ ገንዘብ",
+                storeBoxLabel: "ዕቃ ላይ ያለ ገንዘብ",
+                profitBoxLabel: "የተጣራ ትርፍ",
+                expenseBoxLabel: "ዕለታዊ ወጪዎች",
+                inStockLabel: "መደብር ያሉ ዕቃዎች:",
+                topItemLabel: "በብዛት የተሸጠ:",
+                myStoreBtn: "ፎቶ፣ መግለጫ እና ዕቃ ልቀቅ",
+                sellItemBtn: "ፈጣን ሽያጭ",
+                expenseTitle: "ዕለታዊ ወጪ መዝግብ",
+                expDescPlaceholder: "መግለጫ (ለምሳሌ ትራንስፖርት)",
+                expAmountPlaceholder: "ብር",
+                recordExpenseBtn: "ወጪ መዝግብ",
+                historyTitle: "የሽያጭ እና ወጪ ታሪክ",
+                noRecords: "ምንም መዝገብ የለም።",
+                changeCredsModalTitle: "የተጠቃሚ ስም እና የሚስጥር ቁጥር ቀይር",
+                changeCredsHint: "አዲስ የተጠቃሚ ስም እና የሚስጥር ቁጥር ለማስቀመጥ የአሁኑን የሚስጥር ቁጥር ያረጋግጡ።",
+                currentPassLabel: "የአሁኑ የሚስጥር ቁጥር",
+                newUsernameLabel: "አዲስ የተጠቃሚ ስም",
+                newPassLabel: "አዲስ የሚስጥር ቁጥር (6+)",
+                updateBtn: "አስቀምጥ",
+                wrongCurrentPassMsg: "የአሁኑ የሚስጥር ቁጥር የተሳሳተ ነው።",
+                credsUpdatedMsg: "የተጠቃሚ ስም እና የሚስጥር ቁጥር ተቀይሯል።",
+                storeModalTitle: "የመደብር ካታሎግ እና ክምችት",
+                closeBtn: "ዝጋ",
+                itemNamePlaceholder: "የዕቃው ስም (ለምሳሌ ThinkPad T480)",
+                buyCostPlaceholder: "የተገዛበት ዋጋ (ብር)",
+                storePricePlaceholder: "የደንበኛ ዋጋ (ብር)",
+                photoUrlPlaceholder: "የፎቶ ሊንክ (https://...)",
+                pickPhotoLabel: "ወይም ፎቶ ምረጥ፦",
+                descPlaceholder: "መግለጫ (ሁኔታ፣ ባትሪ፣ አጠቃቀም...)",
+                specsPlaceholder: "ዝርዝር (ለምሳሌ Core i5, 16GB RAM, 512GB SSD)",
+                storeSearchPlaceholder: "ዕቃዎችን ይፈልጉ...",
+                addItemBtn: "ወደ ካታሎግ ልቀቅ",
+                emptyStore: "መደብርዎ ባዶ ነው።",
+                sellModalTitle: "ፈጣን ሽያጭ",
+                sellUnregisteredTitle: "ቀጥተኛ ሽያጭ",
+                unregNamePlaceholder: "የዕቃው ስም",
+                unregBuyPlaceholder: "የተገዛበት ዋጋ",
+                unregSellPlaceholder: "የተሸጠበት ዋጋ",
+                sellSearchPlaceholder: "የሚሸጥ ዕቃ ይፈልጉ...",
+                sellDirectBtn: "ሽያጭ ጨርስ",
+                noStock: "በመደብር ውስጥ የሚሸጥ ዕቃ የለም።",
+                editModalTitle: "ዕቃ አስተካክል",
+                itemNameLabel: "የዕቃው ስም",
+                itemCostLabel: "የተገዛበት ዋጋ (ብር)",
+                storePriceLabel: "የደንበኛ ዋጋ (ብር)",
+                categoryLabel: "ምድብ",
+                photoUrlLabel: "የፎቶ ሊንክ",
+                descLabel: "መግለጫ",
+                specsLabel: "ዝርዝር / ማስታወሻ",
+                cancelBtn: "ተው",
+                saveBtn: "አስቀምጥ",
+                completeSaleTitle: "ሽያጭ ጨርስ",
+                sellingPriceLabel: "የተሸጠበት ዋጋ (ብር)",
+                confirmSaleBtn: "አረጋግጥ"
+            }
+        };
+
+        window.currentLang = localStorage.getItem("xylaptop_lang") || "en";
+        document.getElementById("lang-select").value = window.currentLang;
+
+        function applyPlaceholders(lang) {
+            const t = translations[lang];
+            if (document.getElementById("public-search")) document.getElementById("public-search").placeholder = t.searchPublicPlaceholder;
+            if (document.getElementById("exp-desc")) document.getElementById("exp-desc").placeholder = t.expDescPlaceholder;
+            if (document.getElementById("exp-amount")) document.getElementById("exp-amount").placeholder = t.expAmountPlaceholder;
+            if (document.getElementById("item-name")) document.getElementById("item-name").placeholder = t.itemNamePlaceholder;
+            if (document.getElementById("item-cost")) document.getElementById("item-cost").placeholder = t.buyCostPlaceholder;
+            if (document.getElementById("item-list-price")) document.getElementById("item-list-price").placeholder = t.storePricePlaceholder;
+            if (document.getElementById("item-photo-url")) document.getElementById("item-photo-url").placeholder = t.photoUrlPlaceholder;
+            if (document.getElementById("item-description")) document.getElementById("item-description").placeholder = t.descPlaceholder;
+            if (document.getElementById("item-specs")) document.getElementById("item-specs").placeholder = t.specsPlaceholder;
+            if (document.getElementById("store-search")) document.getElementById("store-search").placeholder = t.storeSearchPlaceholder;
+            if (document.getElementById("unreg-name")) document.getElementById("unreg-name").placeholder = t.unregNamePlaceholder;
+            if (document.getElementById("unreg-buy")) document.getElementById("unreg-buy").placeholder = t.unregBuyPlaceholder;
+            if (document.getElementById("unreg-sell")) document.getElementById("unreg-sell").placeholder = t.unregSellPlaceholder;
+            if (document.getElementById("sell-search")) document.getElementById("sell-search").placeholder = t.sellSearchPlaceholder;
+        }
+
+        function syncThemeButtonLabel() {
+            const isDark = document.documentElement.classList.contains("dark");
+            const themeText = document.getElementById("theme-text");
+            const themeIcon = document.getElementById("theme-icon");
+            if (isDark) {
+                themeText.textContent = currentLang === "am" ? "ብርሃን" : "Light";
+                themeIcon.textContent = "☀️";
+            } else {
+                themeText.textContent = currentLang === "am" ? "ጨለማ" : "Dark";
+                themeIcon.textContent = "🌙";
+            }
+        }
+
+        function syncCategoryPills() {
+            document.querySelectorAll(".cat-pill").forEach(btn => {
+                const isSelected = btn.getAttribute("data-cat") === activeCategory;
+                btn.className = isSelected
+                    ? "cat-pill bg-emerald-400 text-slate-950 font-black text-xs px-4 py-2 rounded-xl transition-all shadow-md shadow-emerald-500/20"
+                    : "cat-pill bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-white/10 hover:border-emerald-400 font-bold text-xs px-4 py-2 rounded-xl transition-all";
+            });
+        }
+
+        window.setCatalogCategory = function(cat) {
+            activeCategory = cat;
+            syncCategoryPills();
+            renderPublicCatalog();
+        };
+
+        window.switchLanguage = function(lang) {
+            window.currentLang = lang;
+            localStorage.setItem("xylaptop_lang", lang);
+            document.documentElement.lang = lang;
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (translations[lang][key]) el.textContent = translations[lang][key];
+            });
+            applyPlaceholders(lang);
+            syncThemeButtonLabel();
+            syncCategoryPills();
+            updatePortalVisibility();
+            renderPublicCatalog();
+            if (isAuthenticatedOwner) {
+                recalculateFinancials();
+                renderInventoryLists();
+            }
+        };
+
+        window.toggleTheme = function() {
+            const html = document.documentElement;
+            if (html.classList.contains("dark")) {
+                html.classList.remove("dark");
+                localStorage.setItem("xylaptop_theme", "light");
+            } else {
+                html.classList.add("dark");
+                localStorage.setItem("xylaptop_theme", "dark");
+            }
+            syncThemeButtonLabel();
+        };
+
+        async function handleOpenOwnerPortal() {
+            ownerModeActive = true;
+            updatePortalVisibility();
+            window.scrollTo({ top: 0, behavior: "instant" });
+            await ensureOwnerCredentials();
+        }
+
+        window.openOwnerPortal = handleOpenOwnerPortal;
+        document.getElementById("open-owner-portal-btn")?.addEventListener("click", handleOpenOwnerPortal);
+
+        window.exitOwnerPortal = function() {
+            ownerModeActive = false;
+            updatePortalVisibility();
+            observeReveals();
+            updateScrollProgress();
+            window.scrollTo({ top: 0, behavior: "instant" });
+        };
+
+        window.lockOwnerSession = function() {
+            isAuthenticatedOwner = false;
+            activeOwnerUsername = "";
+            clearUserListeners();
+            cachedSales = [];
+            cachedExpenses = [];
+            recalculateFinancials();
+            updatePortalVisibility();
+        };
+
+        function updatePortalVisibility() {
+            const customerView = document.getElementById("customer-view");
+            const ownerView = document.getElementById("owner-view");
+            const progressWrap = document.getElementById("scroll-progress-wrap");
+            const authView = document.getElementById("auth-container");
+            const dashView = document.getElementById("dashboard-container");
+
+            if (!ownerModeActive) {
+                customerView.classList.remove("hidden");
+                ownerView.classList.add("hidden");
+                progressWrap.classList.remove("hidden");
+                return;
+            }
+
+            customerView.classList.add("hidden");
+            ownerView.classList.remove("hidden");
+            progressWrap.classList.add("hidden");
+
+            if (isAuthenticatedOwner) {
+                authView.classList.add("hidden");
+                dashView.classList.remove("hidden");
+                document.getElementById("owner-badge-display").textContent = `@${activeOwnerUsername}`;
+            } else {
+                authView.classList.remove("hidden");
+                dashView.classList.add("hidden");
+            }
+        }
+
+        window.openModal = function(id) {
+            if (id === "credentials-modal" && ownerCredentials) {
+                document.getElementById("new-username-input").value = ownerCredentials.username;
+                document.getElementById("creds-feedback").classList.add("hidden");
+            }
+            document.getElementById(id).classList.remove("hidden");
+        };
+
+        window.closeModal = function(id) {
+            document.getElementById(id).classList.add("hidden");
+        };
+
+        document.getElementById("auth-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const feedback = document.getElementById("auth-feedback");
+            feedback.classList.add("hidden");
+
+            const creds = await ensureOwnerCredentials();
+            const inputUser = document.getElementById("owner-username-input").value.trim();
+            const inputPass = document.getElementById("owner-password-input").value;
+            const inputHash = await sha256Hex(inputPass);
+
+            const matchesStored = inputUser === creds.username && inputHash === creds.passwordHash;
+            const matchesDefault = inputUser === DEFAULT_OWNER_USER && inputPass === DEFAULT_OWNER_PASS;
+
+            if (matchesStored || matchesDefault) {
+                isAuthenticatedOwner = true;
+                activeOwnerUsername = matchesStored ? creds.username : DEFAULT_OWNER_USER;
+                document.getElementById("auth-form").reset();
+                loadOwnerLedger();
+                renderInventoryLists();
+                updatePortalVisibility();
+                showToast(currentLang === "am" ? "እንኳን ደህና መጡ" : "Owner unlocked", "success");
+            } else {
+                feedback.className = "bg-red-950/70 border border-red-800 text-red-200 text-xs p-3 rounded-xl";
+                feedback.textContent = translations[currentLang].invalidCredsMsg;
+                feedback.classList.remove("hidden");
+            }
+        });
+
+        document.getElementById("change-credentials-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const feedback = document.getElementById("creds-feedback");
+            feedback.classList.add("hidden");
+
+            const creds = await ensureOwnerCredentials();
+            const currentPass = document.getElementById("verify-current-pass").value;
+            const newUsername = document.getElementById("new-username-input").value.trim();
+            const newPass = document.getElementById("new-pass-input").value;
+
+            const currentHash = await sha256Hex(currentPass);
+            const isCurrentValid = currentHash === creds.passwordHash || currentPass === DEFAULT_OWNER_PASS;
+            if (!isCurrentValid) {
+                feedback.className = "bg-red-950/70 border border-red-800 text-red-200 text-xs p-2.5 rounded-xl mb-3";
+                feedback.textContent = translations[currentLang].wrongCurrentPassMsg;
+                feedback.classList.remove("hidden");
+                return;
+            }
+
+            const newHash = await sha256Hex(newPass);
+            const updatedPayload = {
+                username: newUsername,
+                passwordHash: newHash,
+                updatedAt: new Date()
+            };
+
+            localStorage.setItem("xylaptop_owner_creds", JSON.stringify({
+                username: newUsername,
+                passwordHash: newHash
+            }));
+
+            try {
+                await withTimeout(setDoc(doc(db, OWNER_DOC_REF_PATH[0], OWNER_DOC_REF_PATH[1]), updatedPayload));
+            } catch (err) {
+                showToast(`Saved locally (Firestore: ${err.message})`, "info");
+            }
+
+            ownerCredentials = updatedPayload;
+            activeOwnerUsername = newUsername;
+            document.getElementById("owner-badge-display").textContent = `@${newUsername}`;
+            document.getElementById("change-credentials-form").reset();
+            closeModal("credentials-modal");
+            showToast(translations[currentLang].credsUpdatedMsg, "success");
+        });
+
+        function clearUserListeners() {
+            unsubListeners.forEach(unsub => unsub());
+            unsubListeners = [];
+        }
+
+        const publicInvQuery = query(collection(db, "inventory"), where("storeId", "==", STORE_ID));
+        onSnapshot(publicInvQuery, (snapshot) => {
+            cachedInventory = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+            renderPublicCatalog();
+            if (isAuthenticatedOwner) {
+                recalculateFinancials();
+                renderInventoryLists();
+            }
+        });
+
+        function loadOwnerLedger() {
+            clearUserListeners();
+            const salesQuery = query(collection(db, "sales"), where("storeId", "==", STORE_ID));
+            const expQuery = query(collection(db, "expenses"), where("storeId", "==", STORE_ID));
+
+            unsubListeners.push(
+                onSnapshot(salesQuery, (snapshot) => {
+                    cachedSales = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                    recalculateFinancials();
+                }),
+                onSnapshot(expQuery, (snapshot) => {
+                    cachedExpenses = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                    recalculateFinancials();
+                })
+            );
+        }
+
+        function renderPublicCatalog() {
+            const container = document.getElementById("public-catalog-list");
+            const qText = (document.getElementById("public-search")?.value || "").toLowerCase();
+            const inStockAll = cachedInventory.filter(i => i.status === "in-stock");
+            const heroCount = document.getElementById("hero-stock-count");
+            if (heroCount) heroCount.textContent = inStockAll.length;
+
+            const items = inStockAll.filter(i => {
+                const catMatch = activeCategory === "all" || (i.category || "laptops") === activeCategory;
+                const textMatch = (`${i.name || ""} ${i.description || ""} ${i.specs || ""}`).toLowerCase().includes(qText);
+                return catMatch && textMatch;
+            });
+
+            if (!items.length) {
+                container.innerHTML = `<p class="col-span-full text-center py-12 text-xs text-zinc-500">${translations[currentLang].noPublicStock}</p>`;
+                return;
+            }
+
+            container.innerHTML = items.map((item, idx) => {
+                const priceText = item.listPrice ? `ETB ${Number(item.listPrice).toLocaleString()}` : translations[currentLang].callForPrice;
+                const photoSrc = isSafeImageSrc(item.photoUrl) ? item.photoUrl.trim() : DEFAULT_LAPTOP_ART;
+                const tgText = encodeURIComponent(`Hello XY Laptop, I want to inquire about: ${item.name} (${priceText})`);
+
+                return `
+                    <article class="reveal is-visible group bg-white dark:bg-zinc-900/90 border border-zinc-200 dark:border-white/10 rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl hover:border-emerald-400/50 transition-all duration-300 flex flex-col justify-between" style="transition-delay: ${Math.min(idx * 60, 240)}ms;">
+                        <div>
+                            <div class="relative aspect-[16/10] bg-zinc-100 dark:bg-zinc-950 overflow-hidden border-b border-zinc-200/70 dark:border-white/10">
+                                <img src="${escapeAttr(photoSrc)}" alt="${escapeAttr(item.name)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <span class="absolute top-3 right-3 text-[10px] font-black bg-emerald-400 text-slate-950 px-2.5 py-1 rounded-full shadow">${translations[currentLang].inStockBadge}</span>
+                            </div>
+                            <div class="p-5 space-y-2.5">
+                                <h3 class="font-black text-lg text-zinc-950 dark:text-white leading-snug">${escapeAttr(item.name)}</h3>
+                                ${item.specs ? `<p class="text-[11px] font-extrabold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 inline-block px-2.5 py-1 rounded-lg">${escapeAttr(item.specs)}</p>` : ""}
+                                ${item.description ? `<p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">${escapeAttr(item.description)}</p>` : ""}
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5 pt-3 border-t border-zinc-100 dark:border-white/10 flex items-center justify-between gap-2">
+                            <span class="text-base font-black text-zinc-950 dark:text-white">${priceText}</span>
+                            <div class="flex items-center gap-1.5">
+                                <a href="tel:09XXXXXXX" class="bg-zinc-100 dark:bg-zinc-800 hover:bg-emerald-400 hover:text-slate-950 text-zinc-900 dark:text-zinc-100 text-xs font-extrabold px-3 py-2 rounded-xl transition-colors">${translations[currentLang].orderCallBtn}</a>
+                                <a href="https://t.me/share/url?url=&text=${tgText}" target="_blank" rel="noopener noreferrer" class="bg-sky-500 hover:bg-sky-400 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl transition-colors">${translations[currentLang].orderTelegramBtn}</a>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        document.getElementById("add-item-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            if (!isAuthenticatedOwner) return;
+            const rawName = document.getElementById("item-name").value.trim();
+            const cost = parseFloat(document.getElementById("item-cost").value);
+            const listPriceRaw = document.getElementById("item-list-price").value;
+            const listPrice = listPriceRaw ? parseFloat(listPriceRaw) : null;
+            const category = document.getElementById("item-category").value;
+            const photoUrl = document.getElementById("item-photo-url").value.trim();
+            const description = document.getElementById("item-description").value.trim();
+            const specs = document.getElementById("item-specs").value.trim();
+
+            const count = cachedInventory.filter(i => (i.baseName || "").toLowerCase() === rawName.toLowerCase()).length;
+            const formattedName = `${rawName} (${count + 1})`;
+
+            try {
+                await addDoc(collection(db, "inventory"), {
+                    storeId: STORE_ID,
+                    baseName: rawName,
+                    name: formattedName,
+                    purchasePrice: cost,
+                    listPrice,
+                    category,
+                    photoUrl,
+                    description,
+                    specs,
+                    status: "in-stock",
+                    createdAt: new Date()
+                });
+                document.getElementById("add-item-form").reset();
+                showToast(currentLang === "am" ? "ካታሎግ ተለቋል" : "Posted to catalog", "success");
+            } catch (err) {
+                showToast(err.message, "error");
+            }
+        });
+
+        document.getElementById("sell-unregistered-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            if (!isAuthenticatedOwner) return;
+            const name = document.getElementById("unreg-name").value.trim();
+            const buyCost = parseFloat(document.getElementById("unreg-buy").value);
+            const sellPrice = parseFloat(document.getElementById("unreg-sell").value);
+
+            try {
+                await addDoc(collection(db, "sales"), {
+                    storeId: STORE_ID,
+                    itemName: `${name} (Direct)`,
+                    baseName: name,
+                    purchasePrice: buyCost,
+                    salePrice: sellPrice,
+                    profit: sellPrice - buyCost,
+                    createdAt: new Date()
+                });
+                document.getElementById("sell-unregistered-form").reset();
+                closeModal("sell-modal");
+                showToast(currentLang === "am" ? "ሽያጭ ተመዝግቧል" : "Sale recorded", "success");
+            } catch (err) {
+                showToast(err.message, "error");
+            }
+        });
+
+        document.getElementById("expense-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            if (!isAuthenticatedOwner) return;
+            const description = document.getElementById("exp-desc").value.trim();
+            const amount = parseFloat(document.getElementById("exp-amount").value);
+
+            try {
+                await addDoc(collection(db, "expenses"), {
+                    storeId: STORE_ID,
+                    description,
+                    amount,
+                    createdAt: new Date()
+                });
+                document.getElementById("expense-form").reset();
+                showToast(currentLang === "am" ? "ወጪ ተመዝግቧል" : "Expense recorded", "success");
+            } catch (err) {
+                showToast(err.message, "error");
+            }
+        });
+
+        window.openEditItem = function(id) {
+            const item = cachedInventory.find(i => i.id === id);
+            if (!item) return;
+            document.getElementById("edit-item-id").value = item.id;
+            document.getElementById("edit-item-name").value = item.name || "";
+            document.getElementById("edit-item-cost").value = item.purchasePrice ?? 0;
+            document.getElementById("edit-item-list-price").value = item.listPrice ?? "";
+            document.getElementById("edit-item-category").value = item.category || "laptops";
+            document.getElementById("edit-item-photo").value = item.photoUrl || "";
+            document.getElementById("edit-item-description").value = item.description || "";
+            document.getElementById("edit-item-specs").value = item.specs || "";
+            openModal("edit-modal");
+        };
+
+        document.getElementById("edit-item-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            if (!isAuthenticatedOwner) return;
+            const id = document.getElementById("edit-item-id").value;
+            const listPriceRaw = document.getElementById("edit-item-list-price").value;
+            try {
+                await updateDoc(doc(db, "inventory", id), {
+                    name: document.getElementById("edit-item-name").value.trim(),
+                    purchasePrice: parseFloat(document.getElementById("edit-item-cost").value),
+                    listPrice: listPriceRaw ? parseFloat(listPriceRaw) : null,
+                    category: document.getElementById("edit-item-category").value,
+                    photoUrl: document.getElementById("edit-item-photo").value.trim(),
+                    description: document.getElementById("edit-item-description").value.trim(),
+                    specs: document.getElementById("edit-item-specs").value.trim()
+                });
+                closeModal("edit-modal");
+                showToast(currentLang === "am" ? "ተስተካክሏል" : "Updated", "success");
+            } catch (err) {
+                showToast(err.message, "error");
+            }
+        });
+
+        window.promptSale = function(id) {
+            const item = cachedInventory.find(i => i.id === id);
+            if (!item) return;
+            document.getElementById("sale-item-id").value = item.id;
+            document.getElementById("prompt-item-name").textContent = item.name;
+            document.getElementById("sale-price").value = item.listPrice || "";
+            closeModal("sell-modal");
+            openModal("price-modal");
+        };
+
+        document.getElementById("confirm-sale-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            if (!isAuthenticatedOwner) return;
+            const itemId = document.getElementById("sale-item-id").value;
+            const salePrice = parseFloat(document.getElementById("sale-price").value);
+            const item = cachedInventory.find(i => i.id === itemId);
+            if (!item) return;
+            const profit = salePrice - (item.purchasePrice || 0);
+
+            try {
+                await updateDoc(doc(db, "inventory", itemId), { status: "sold", salePrice, profit });
+                await addDoc(collection(db, "sales"), {
+                    storeId: STORE_ID,
+                    itemId,
+                    itemName: item.name,
+                    baseName: item.baseName || item.name,
+                    purchasePrice: item.purchasePrice || 0,
+                    salePrice,
+                    profit,
+                    createdAt: new Date()
+                });
+                closeModal("price-modal");
+                showToast(currentLang === "am" ? "ሽያጭ ተጠናቋል" : "Sale completed", "success");
+            } catch (err) {
+                showToast(err.message, "error");
+            }
+        });
+
+        window.deleteItem = async function(id, status) {
+            if (!isAuthenticatedOwner) return;
+            try {
+                await deleteDoc(doc(db, "inventory", id));
+                if (status === "sold") {
+                    const saleDoc = cachedSales.find(s => s.itemId === id);
+                    if (saleDoc) await deleteDoc(doc(db, "sales", saleDoc.id));
+                }
+                showToast(currentLang === "am" ? "ዕቃ ተሰርዟል" : "Item deleted", "info");
+            } catch (err) {
+                showToast(err.message, "error");
+            }
+        };
+
+        window.deleteExpense = async function(id) {
+            if (!isAuthenticatedOwner) return;
+            try {
+                await deleteDoc(doc(db, "expenses", id));
+                showToast(currentLang === "am" ? "ወጪ ተሰርዟል" : "Expense removed", "info");
+            } catch (err) {
+                showToast(err.message, "error");
+            }
+        };
+
+        window.deleteSale = async function(id) {
+            if (!isAuthenticatedOwner) return;
+            try {
+                await deleteDoc(doc(db, "sales", id));
+                showToast(currentLang === "am" ? "ሽያጭ ተሰርዟል" : "Sale removed", "info");
+            } catch (err) {
+                showToast(err.message, "error");
+            }
+        };
+
+        window.exportToCSV = function() {
+            let csv = "Type,Item / Description,Buy Cost (ETB),Sell Price / Amount (ETB),Profit (ETB)\n";
+            cachedSales.forEach(s => { csv += `Sale,"${String(s.itemName).replace(/"/g, '""')}",${s.purchasePrice},${s.salePrice},${s.profit}\n`; });
+            cachedExpenses.forEach(e => { csv += `Expense,"${String(e.description).replace(/"/g, '""')}",0,-${e.amount},0\n`; });
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = "XY_Laptop_Ledger.csv";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        };
+
+        function recalculateFinancials() {
+            let totalProfit = 0, totalRevenue = 0, moneyInStore = 0, totalExpenses = 0, inStockCount = 0;
+            const freq = {};
+
+            cachedSales.forEach(sale => {
+                totalProfit += (sale.profit || 0);
+                totalRevenue += (sale.salePrice || 0);
+                const key = (sale.baseName || sale.itemName).replace(/\s*\(\d+\)$/, "");
+                freq[key] = (freq[key] || 0) + 1;
+            });
+
+            cachedInventory.forEach(item => {
+                if (item.status === "in-stock") {
+                    moneyInStore += (item.purchasePrice || 0);
+                    inStockCount++;
+                }
+            });
+
+            cachedExpenses.forEach(exp => { totalExpenses += (exp.amount || 0); });
+
+            let topProduct = "-", maxCount = 0;
+            for (const [name, count] of Object.entries(freq)) {
+                if (count > maxCount) { maxCount = count; topProduct = `${name} (${count}x)`; }
+            }
+
+            document.getElementById("cash-balance").textContent = `ETB ${(totalRevenue - totalExpenses).toFixed(2)}`;
+            document.getElementById("money-in-store").textContent = `ETB ${moneyInStore.toFixed(2)}`;
+            document.getElementById("net-profit").textContent = `ETB ${totalProfit.toFixed(2)}`;
+            document.getElementById("total-expenses").textContent = `ETB ${totalExpenses.toFixed(2)}`;
+            document.getElementById("stock-count").textContent = inStockCount;
+            document.getElementById("top-seller").textContent = topProduct;
+
+            renderActivityFeed();
+        }
+
+        function renderInventoryLists() {
+            const invList = document.getElementById("inventory-list");
+            const sellList = document.getElementById("sell-inventory-list");
+            const inStock = cachedInventory.filter(i => i.status === "in-stock");
+
+            invList.innerHTML = cachedInventory.length ? cachedInventory.map(item => `
+                <div class="flex justify-between items-center bg-slate-950 p-3 rounded-2xl border border-slate-800 store-item-card gap-2" data-name="${escapeAttr(String(item.name).toLowerCase())}">
+                    <div class="min-w-0">
+                        <p class="font-extrabold text-white text-xs truncate">${escapeAttr(item.name)}</p>
+                        <p class="text-[10px] text-slate-400">Buy: ${item.purchasePrice} ETB${item.listPrice ? ` | Sell: ${item.listPrice} ETB` : ""} | <span class="${item.status === "in-stock" ? "text-emerald-400" : "text-amber-400"} font-bold">${item.status.toUpperCase()}</span></p>
+                    </div>
+                    <div class="flex gap-1 shrink-0">
+                        <button type="button" onclick="openEditItem('${escapeAttr(item.id)}')" class="bg-slate-800 text-slate-200 px-2.5 py-1.5 rounded-xl text-[10px] font-bold">Edit</button>
+                        ${item.status === "in-stock" ? `<button type="button" onclick="promptSale('${escapeAttr(item.id)}')" class="bg-blue-600/20 text-blue-400 px-2.5 py-1.5 rounded-xl text-[10px] font-extrabold">Sold</button>` : ""}
+                        <button type="button" onclick="deleteItem('${escapeAttr(item.id)}', '${escapeAttr(item.status)}')" class="bg-red-600/20 text-red-400 px-2.5 py-1.5 rounded-xl text-[10px] font-extrabold">Del</button>
+                    </div>
+                </div>
+            `).join("") : `<p class="text-center py-6 text-xs text-slate-500">${translations[currentLang].emptyStore}</p>`;
+
+            sellList.innerHTML = inStock.length ? inStock.map(item => `
+                <div class="flex justify-between items-center bg-slate-950 p-3.5 rounded-2xl border border-slate-800 sell-item-card" data-name="${escapeAttr(String(item.name).toLowerCase())}">
+                    <div>
+                        <p class="font-extrabold text-white text-xs">${escapeAttr(item.name)}</p>
+                        <p class="text-[10px] text-slate-400">Buy: ${item.purchasePrice} ETB</p>
+                    </div>
+                    <button type="button" onclick="promptSale('${escapeAttr(item.id)}')" class="bg-emerald-400 text-slate-950 px-3 py-2 rounded-xl text-xs font-extrabold">${currentLang === "am" ? "ሽጥ" : "Sell"}</button>
+                </div>
+            `).join("") : `<p class="text-center py-6 text-xs text-slate-500">${translations[currentLang].noStock}</p>`;
+        }
+
+        window.filterStoreList = function() {
+            const q = document.getElementById("store-search").value.toLowerCase();
+            document.querySelectorAll(".store-item-card").forEach(c => { c.style.display = c.getAttribute("data-name").includes(q) ? "flex" : "none"; });
+        };
+
+        window.filterSellList = function() {
+            const q = document.getElementById("sell-search").value.toLowerCase();
+            document.querySelectorAll(".sell-item-card").forEach(c => { c.style.display = c.getAttribute("data-name").includes(q) ? "flex" : "none"; });
+        };
+
+        function renderActivityFeed() {
+            const feed = document.getElementById("activity-list");
+            const combined = [
+                ...cachedSales.map(s => ({ kind: "sale", ts: toMillis(s.createdAt), data: s })),
+                ...cachedExpenses.map(e => ({ kind: "expense", ts: toMillis(e.createdAt), data: e }))
+            ].sort((a, b) => b.ts - a.ts);
+
+            let html = "";
+            combined.forEach(entry => {
+                if (entry.kind === "sale") {
+                    const s = entry.data;
+                    html += `<div class="flex justify-between items-center bg-slate-950 p-3 rounded-2xl border border-slate-800">
+                        <div><p class="font-bold text-white">${currentLang === "am" ? "የተሸጠ" : "Sold"}: ${escapeAttr(s.itemName)}</p><p class="text-[10px] text-slate-500">${currentLang === "am" ? "ግዢ" : "Buy"}: ${s.purchasePrice} | ${currentLang === "am" ? "ሽያጭ" : "Sold"}: ${s.salePrice}</p></div>
+                        <div class="flex items-center gap-2"><span class="text-emerald-400 font-extrabold">+${s.profit} ETB</span><button type="button" onclick="deleteSale('${escapeAttr(s.id)}')" class="text-slate-500 hover:text-red-400 text-xs no-print font-bold">✕</button></div>
+                    </div>`;
+                } else {
+                    const e = entry.data;
+                    html += `<div class="flex justify-between items-center bg-slate-950 p-3 rounded-2xl border border-slate-800">
+                        <div><p class="font-bold text-slate-300">${currentLang === "am" ? "ወጪ" : "Expense"}: ${escapeAttr(e.description)}</p></div>
+                        <div class="flex items-center gap-2"><span class="text-red-400 font-extrabold">-${e.amount} ETB</span><button type="button" onclick="deleteExpense('${escapeAttr(e.id)}')" class="text-slate-500 hover:text-red-400 text-xs no-print font-bold">✕</button></div>
+                    </div>`;
+                }
+            });
+            feed.innerHTML = html || `<p class="text-center py-4 text-xs text-slate-500">${translations[currentLang].noRecords}</p>`;
+        }
+
+        switchLanguage(window.currentLang);
+        updateScrollProgress();
+    </script>
+</body>
+</html>
